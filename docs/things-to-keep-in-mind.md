@@ -173,10 +173,19 @@ Each of these cost real time:
 
 ## Extension signing
 
-The private key is committed, encrypted with SOPS, in `extension/signing-key.sops.json`, to two age recipients: the
-maintainer's own key and a dedicated key whose private half exists only in the GitHub Actions secret
-`TAB_KEEPER_SOPS_AGE_KEY`. **Never replace the key:** the extension ID comes from it, and saved settings live under that
-ID. See decision `tab-keeper-b1t`.
+The extension's ID is **`niglgkgdkfompjmcbpldgepicfnjlfnc`**. Chrome derives it from the signing key's public half,
+which is the `key` in `extension/manifest.json`. Nix code reads it from `lib.extensionId` (`modules/extension.nix`),
+never from a copy; `checks.extension` fails if the package was signed for another ID.
+
+The private key is committed, encrypted with SOPS, in `extension/signing-key.sops.json`, to two post-quantum age
+recipients: the maintainer's own key and a dedicated key whose private half exists only in the GitHub Actions secret
+`TAB_KEEPER_SOPS_AGE_KEY`. Two different changes, with opposite effects:
+
+- **Changing who can decrypt the file keeps the ID.** Edit the recipients in `.sops.yaml`, run `sops updatekeys` and
+  `sops rotate` on the file (both with `--input-type binary`), and replace the GitHub secret if CI's key changed. The
+  signing key inside is the same, so `just pack` writes the same `tab-keeper.crx` and no consumer changes anything.
+- **Never replace the signing key itself.** That is a new extension with a new ID: saved settings live under the old
+  one, and every policy that names it stops matching. See decision `tab-keeper-b1t`.
 
 A Nix build must never see the key, so signing happens outside any build. `just pack` writes `extension/tab-keeper.crx`,
 which is committed. Nix only reads it, and `checks.extension` holds it to its source without needing the key: the
