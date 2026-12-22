@@ -1,3 +1,7 @@
+[advisories]
+# cargo-deny 0.22 narrowed its default to direct dependencies. An abandoned transitive crate matters here too.
+unmaintained = "all"
+
 [licenses]
 allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
 private = { ignore = true }
