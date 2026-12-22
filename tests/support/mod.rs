@@ -172,15 +172,12 @@ pub fn answer_obligingly(request: &Value, tabs: &[Value]) -> Value {
     let result = if request["op"] == "list" {
         snapshot(tabs)
     } else {
-        let results: Vec<Value> = request["targets"]
-            .as_array()
-            .map(|targets| {
-                targets
-                    .iter()
-                    .map(|target| json!({"id": target["id"], "status": "done"}))
-                    .collect()
-            })
-            .unwrap_or_default();
+        let results: Vec<Value> = request["targets"].as_array().map_or_default(|targets| {
+            targets
+                .iter()
+                .map(|target| json!({"id": target["id"], "status": "done"}))
+                .collect()
+        });
         json!({"results": results})
     };
     json!({"id": request["id"], "ok": true, "result": result})

@@ -26,19 +26,17 @@ fn refs_of(world: &World) -> Vec<String> {
 }
 
 fn saved_files(world: &World) -> Vec<String> {
-    fs::read_dir(world.saved_dir())
-        .map(|entries| {
-            entries
-                .map(|entry| {
-                    entry
-                        .expect("entry")
-                        .file_name()
-                        .into_string()
-                        .expect("utf-8")
-                })
-                .collect()
-        })
-        .unwrap_or_default()
+    fs::read_dir(world.saved_dir()).map_or_default(|entries| {
+        entries
+            .map(|entry| {
+                entry
+                    .expect("entry")
+                    .file_name()
+                    .into_string()
+                    .expect("utf-8")
+            })
+            .collect()
+    })
 }
 
 #[test]

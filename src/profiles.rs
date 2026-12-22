@@ -88,7 +88,7 @@ fn profile_labels(browser: &Path) -> HashMap<String, String> {
     };
     state["profile"]["info_cache"]
         .as_object()
-        .map(|profiles| {
+        .map_or_default(|profiles| {
             profiles
                 .iter()
                 .filter_map(|(directory, info)| {
@@ -96,7 +96,6 @@ fn profile_labels(browser: &Path) -> HashMap<String, String> {
                 })
                 .collect()
         })
-        .unwrap_or_default()
 }
 
 /// Instance IDs stored in a `LevelDB` directory, found by looking for 32 hex digits. A
