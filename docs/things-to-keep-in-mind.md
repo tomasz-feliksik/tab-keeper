@@ -8,7 +8,9 @@ Do not treat the second table as fact. Check each entry before depending on it, 
 
 ### Measured
 
-Measured on Chrome 156 on Linux, unless noted.
+Measured on Chrome 156 on Linux, unless noted. On 2026-12-22 the VM tests repeated these on branded Chrome 159: the
+install through policy, a second profile in the same browser, discard freeing memory and giving the tab a new ID, and an
+upgrade answering at minute 10 without a restart. Nothing else here has been measured again since 156.
 
 | Fact                                                                                                                                                                                                                          | Consequence                                                                                                                                                       |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
