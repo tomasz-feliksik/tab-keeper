@@ -69,8 +69,7 @@ pub fn gather(env: &Env) -> Result<Gathered, OpError> {
         .map(|snapshot| snapshot.extension_id.clone());
     let known = extension_id
         .as_deref()
-        .map(|id| profiles::known_profiles(&env.browser_dirs, id))
-        .unwrap_or_default();
+        .map_or_default(|id| profiles::known_profiles(&env.browser_dirs, id));
     let instances: Vec<String> = sockets.iter().map(|s| s.instance.clone()).collect();
     let names = profiles::name_instances(&instances, &known);
     let not_connected = profiles::not_connected(&known, &instances);

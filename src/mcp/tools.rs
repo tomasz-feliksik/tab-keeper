@@ -316,15 +316,12 @@ fn text(arguments: &Value, key: &str) -> Option<String> {
 }
 
 pub(super) fn texts(arguments: &Value, key: &str) -> Vec<String> {
-    arguments[key]
-        .as_array()
-        .map(|items| {
-            items
-                .iter()
-                .filter_map(|i| i.as_str().map(str::to_owned))
-                .collect()
-        })
-        .unwrap_or_default()
+    arguments[key].as_array().map_or_default(|items| {
+        items
+            .iter()
+            .filter_map(|i| i.as_str().map(str::to_owned))
+            .collect()
+    })
 }
 
 fn count(arguments: &Value, key: &str) -> Option<usize> {
