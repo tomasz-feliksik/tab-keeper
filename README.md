@@ -4,7 +4,7 @@ Lets people and agents list, close, group and arrange Chrome tabs across every p
 
 **Status: built, and tested on Chromium and on branded Chrome in a VM.** Every command and MCP tool exists and passes
 against real Chromium, and a fresh NixOS VM installs it from this flake and runs every kind of command on branded
-Chrome 156. It is installed on one real machine with several running profiles, and has not yet seen days of use.
+Chrome 159. It is installed on one real machine with several running profiles, and has not yet seen days of use.
 
 ## Why
 

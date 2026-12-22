@@ -148,7 +148,7 @@
               print("MEMORY_KIB before", before, "after", after, "freed", before - after)
               unloaded = tab_at("heavy.html")
               assert unloaded.get("discarded") is True, unloaded
-              # Chrome 156 replaces the ID here, and the answer has to say so.
+              # Chrome 156 and 159 replace the ID here, and the answer has to say so.
               print("REFERENCE before", heavy["ref"], "after", unloaded["ref"])
               assert answer["results"][0]["new_ref"] == unloaded["ref"], answer
               assert before - after > 200 * 1024, "at least half of what the page holds"
