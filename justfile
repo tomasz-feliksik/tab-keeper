@@ -26,7 +26,24 @@ deny:
 markdownlint:
     markdownlint-cli2 "**/*.md" "#.beads" "#.agents" "#target" "#.direnv" "#mutants.out*" "#AGENTS.md" "#CLAUDE.md"
 
-lint: fmt-check clippy audit deny markdownlint
+# The signing key is encrypted to exactly the recipients .sops.yaml names, all post-quantum: a
+# classic X25519 copy in this public repository could be recorded now and opened later.
+recipient-lint:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rule=$(grep -oE 'age1[0-9a-z]+' .sops.yaml | sort -u)
+    file=$(grep -oE '"recipient": "[^"]+"' extension/signing-key.sops.json | cut -d'"' -f4 | sort -u)
+    if classic=$(grep -v '^age1pq1' <<<"$rule"$'\n'"$file"); then
+      echo "not a post-quantum recipient: $classic" >&2
+      exit 1
+    fi
+    [[ "$rule" == "$file" ]] || {
+      echo "extension/signing-key.sops.json is not encrypted to the recipients in .sops.yaml: run sops updatekeys" >&2
+      exit 1
+    }
+    echo "recipient-lint: $(wc -l <<<"$file") post-quantum recipients, file and rule agree"
+
+lint: fmt-check clippy audit deny markdownlint recipient-lint
 
 # ==============================================================================
 # Test

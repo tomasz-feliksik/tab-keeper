@@ -173,8 +173,8 @@ Each of these cost real time:
 
 ## Extension signing
 
-The private key is committed, encrypted with SOPS, in `extension/signing-key.sops.json`, to two age recipients: the
-maintainer's own key and a dedicated key whose private half exists only in the GitHub Actions secret
+The private key is committed, encrypted with SOPS, in `extension/signing-key.sops.json`, to two post-quantum age
+recipients: the maintainer's own key and a dedicated key whose private half exists only in the GitHub Actions secret
 `TAB_KEEPER_SOPS_AGE_KEY`. **Never replace the key:** the extension ID comes from it, and saved settings live under that
 ID. See decision `tab-keeper-b1t`.
 
