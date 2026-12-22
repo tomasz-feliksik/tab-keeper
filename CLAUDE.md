@@ -11,6 +11,7 @@ profiles. Built and tested on Chromium, and on branded Chrome in a NixOS VM; it 
 1. `docs/things-to-keep-in-mind.md` before touching anything that talks to Chrome: which facts were measured and which
    were not, the threat model, the test traps.
 1. `docs/setup.md` for the repository and Nix structure.
+1. `docs/UPDATING.md` before updating any dependency: what moves together, in which order, and what CI cannot check.
 
 ## Commands
 
